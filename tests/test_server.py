@@ -278,7 +278,7 @@ def server_factory(root, tmp_path):
         )
         running.append((process, stream))
         wait_until(
-            lambda: "Сервер запущен" in log.read_text(encoding="utf-8"),
+            lambda: "Listening on:" in log.read_text(encoding="utf-8"),
             process,
             log,
         )

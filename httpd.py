@@ -291,7 +291,7 @@ def server_worker(
                 except TimeoutError:
                     continue
 
-                print(f'Принято соединение: {client_address}')
+                logger.info('Accepted connection from %s', client_address)
                 client_socket.settimeout(5)
 
                 executor.submit(
@@ -360,10 +360,10 @@ def serve(
     stop_event = ctx.Event()
 
     with socket.create_server((host, port)) as server:
-        print(f'Сервер запущен: http://{host}:{port}\r\n'
-              f'Рабочих процессов: {workers}\r\n'
-              f'Потоков на процесс: {threads}\r\n'
-              f'Лимит задач на процесс: {threads + max_queue}'
+        print(f'Listening on: http://{host}:{port}\r\n'
+              f'Workers: {workers}\r\n'
+              f'Threads per worker: {threads}\r\n'
+              f'Task limit per worker: {threads + max_queue}'
               )
 
         # Ограничиваем ожидание accept в рабочих процессах,
@@ -479,4 +479,4 @@ if __name__ == '__main__':
             workers=args.workers,
         )
     except KeyboardInterrupt:
-        print('\nСервер остановлен')
+        print('\nServer stopped')
