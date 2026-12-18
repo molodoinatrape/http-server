@@ -374,6 +374,7 @@ def test_live_server_keeps_slot_after_idle_accept_timeouts(server_factory):
         ("/my%20file.html?x=1", b"space"),
         ("/blob.png", bytes(range(256)) * 512),
     ],
+    ids=["directory-index", "encoded-filename", "large-binary"],
 )
 def test_live_server_files_and_large_binary_body(
     server_factory, target, expected
